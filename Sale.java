@@ -13,4 +13,8 @@ public class Sale {
         this.yearSold = yearSold;
 
     }
+
+    public String getHouseNo(){
+        return this.houseNo;
+    }
 }
