@@ -1,9 +1,12 @@
+import java.util.ArrayList;
 public class Branch {
     String name;
-    Sale[] sale;
+    ArrayList<Sale> sale;
     String saleData;
+    Integer year;
 
-    public Branch(String name, Sale[] sale) {
+
+    public Branch(String name, ArrayList<Sale> sale) {
         this.name = name;
         this.sale = sale;
     }
@@ -12,26 +15,30 @@ public class Branch {
         return name;
     }
 
-    public String getSales(){
+    public ArrayList<Sale> getSale(){
+        return this.sale;
+    }
+
+    public String getSalesData(){
         saleData = "";
-        for (int i=0;i<=sale.length; i++){
-            saleData += sale[i].getHouseNo();
-            saleData += sale[i].getPostcode();
-            saleData += String.valueOf(sale[i].getValue());
-            saleData += sale[i].getMonthSold();
-            saleData += String.valueOf(sale[i].getYearSold());
+        for (int i=0;i<=sale.size(); i++){
+            saleData += sale.get(i).getHouseNo();
+            saleData += sale.get(i).getPostcode();
+            saleData += String.valueOf(sale.get(i).getValue());
+            saleData += sale.get(i).getMonthSold();
+            saleData += String.valueOf(sale.get(i).getYearSold());
         }
         return saleData;
     }
 
-    public String getSaleWhereValue(String inputValue){
+    public String getSalesWhereValueGreaterThan(String inputValue){
 
         saleData = "";
-        Sale[] saleSelected = new Sale[sale.length];
+        Sale[] saleSelected = new Sale[sale.size()];
         Integer x = 0;
-        for (int i=0;i<=sale.length; i++) {
-            if(sale[i].getValue() > Integer.valueOf(inputValue)) {
-                saleSelected[x] = sale[i];
+        for (int i=0;i<=sale.size(); i++) {
+            if(sale.get(i).getValue() > Integer.valueOf(inputValue)) {
+                saleSelected[x] = sale.get(i);
                 x += 1;
             }
         }
@@ -43,6 +50,22 @@ public class Branch {
             saleData += String.valueOf(saleSelected[i].getYearSold());
         }
         return saleData;
+    }
+    public Float getAverageSaleValueForYear(Integer year){
+        float saleValueAvg;
+        float saleValueTotal = 0;
+        Integer x = 0;
+
+        for (int i=0;i<=sale.size(); i++) {
+            if(sale.get(i).getYearSold() == year){
+                saleValueTotal += sale.get(i).getValue();
+                x += 1;
+            }
+        }
+
+        saleValueAvg = saleValueTotal/x;
+
+        return saleValueAvg;
     }
 }
 

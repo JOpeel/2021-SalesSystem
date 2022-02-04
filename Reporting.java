@@ -1,6 +1,49 @@
+import java.util.ArrayList;
 public class Reporting {
-    Branch[] branches;
-    public Reporting(Branch[] branches){
-        this.branches = branches;
+    ArrayList<Branch> branches;
+    Integer year;
+    float value;
+
+    public String getBranchWithLargestAvgSaleValueForYear(Integer year){
+        String branchName = "";
+        float currentValue = 0;
+
+        for(Integer i = 0; i<= branches.size(); i++){
+            if(branches.get(i).getAverageSaleValueForYear(year) >= currentValue){
+                currentValue = branches.get(i).getAverageSaleValueForYear(year);
+                branchName = branches.get(i).getName();
+            }
+        }
+
+        return branchName;
+    }
+
+    public float getLargestSale(){
+        float largestSale = 0;
+
+        ArrayList<Sale> allSaleList = branches.get(0).getSale();
+
+        for(Integer i = 1; i <= branches.size(); i++){
+            allSaleList.addAll(branches.get(i).getSale());
+        }
+
+        for(Integer i = 0; i <= allSaleList.size(); i++){
+            if(allSaleList.get(i).getValue() > largestSale){
+                largestSale = allSaleList.get(i).getValue();
+            }
+        }
+        return largestSale;
+    }
+
+    public String getSalesWithGreaterValueThan(float value){
+        ArrayList<String> SaleList;
+
+        ArrayList<Sale> allSaleList = branches.get(0).getSale();
+
+        for(Integer i = 1; i <= branches.size(); i++){
+            allSaleList.addAll(branches.get(i).getSale());
+        }
+
+        return SaleList;
     }
 }
