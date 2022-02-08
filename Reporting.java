@@ -36,7 +36,7 @@ public class Reporting {
     }
 
     public String getSalesWithGreaterValueThan(float value){
-        String SaleList = "";
+        String saleList = "";
 
         ArrayList<Sale> allSaleList = branches.get(0).getSale();
 
@@ -45,10 +45,11 @@ public class Reporting {
         }
         for(Integer i = 0; i <= allSaleList.size(); i++){
             if(allSaleList.get(i).getValue() > value) {
-                SaleList += (allSaleList.get(i).getString());
+                saleList += "/n";
+                saleList += (allSaleList.get(i).getString());
             }
         }
 
-        return SaleList;
+        return saleList;
     }
 }

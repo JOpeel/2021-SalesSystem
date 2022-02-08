@@ -3,7 +3,6 @@ public class Branch {
     String name;
     ArrayList<Sale> sale;
     String branchSalesData;
-    Integer year;
 
 
     public Branch(String name, ArrayList<Sale> sale) {

@@ -5,14 +5,15 @@ public class Sale {
     String monthSold;
     Integer yearSold;
     String saleData;
+    String saleBranch;
 
-    public Sale(String houseNo, String postcode, Float value, String monthSold, Integer yearSold) {
+    public Sale(String houseNo, String postcode, Float value, String monthSold, Integer yearSold, String saleBranch) {
         this.houseNo = houseNo;
         this.postcode = postcode;
         this.value = value;
         this.monthSold = monthSold;
         this.yearSold = yearSold;
-
+        this.saleBranch = saleBranch;
     }
 
     public String getHouseNo(){
@@ -35,6 +36,10 @@ public class Sale {
         return this.yearSold;
     }
 
+    public String getSaleBranch(){
+        return this.saleBranch;
+    }
+
     public String getString() {
         saleData = "";
         saleData += this.houseNo;
@@ -42,6 +47,7 @@ public class Sale {
         saleData += String.valueOf(this.value);
         saleData += this.monthSold;
         saleData += String.valueOf(this.yearSold);
+        saleData += this.saleBranch;
         return saleData;
     }
 }
