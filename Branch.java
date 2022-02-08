@@ -5,9 +5,13 @@ public class Branch {
     String branchSalesData;
 
 
-    public Branch(String name, ArrayList<Sale> sale) {
+    public Branch(String name) {
         this.name = name;
-        this.sale = sale;
+        sale = new ArrayList<Sale>();
+    }
+
+    public void addSale(Sale newSale){
+        sale.add(newSale);
     }
 
     public String getName(){

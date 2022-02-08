@@ -1,8 +1,14 @@
 import java.util.ArrayList;
 public class Reporting {
     ArrayList<Branch> branches;
-    Integer year;
-    float value;
+
+    public Reporting(){
+        branches = new ArrayList<Branch>();
+    }
+
+    public void addBranch(Branch newBranch){
+        branches.add(newBranch);
+    }
 
     public String getBranchWithLargestAvgSaleValueForYear(Integer year){
         String branchName = "";

@@ -1,7 +1,9 @@
 import java.util.Scanner;
 public class ReportingIO {
     String branchName;
+    Reporting ReportingObj = new Reporting();
     public static void main(String[] args) {
+
         Scanner newScanner = new Scanner(System.in);
 
         System.out.println("Menu:");
@@ -14,7 +16,7 @@ public class ReportingIO {
         if(userInput.equals("1")){
             System.out.println("enter name of branch:");
             String branchName = newScanner.nextLine();
-            createBranch(branchName);
+            createBranch(branchName, ReportingObj   );
         } else if(userInput.equals("2")) {
             //enter sale data
         } else if(userInput.equals("3")) {
@@ -26,7 +28,10 @@ public class ReportingIO {
 
     }
 
-    public static void createBranch(String newBranchName){
-
+    public static void createBranch(String newBranchName, Reporting ReportingObj){
+        //create branch
+        System.out.println("creating branch");
+        new Branch(newBranchName);
+        ReportingObj.add
     }
 }
