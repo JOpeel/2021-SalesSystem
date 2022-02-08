@@ -2,7 +2,7 @@ import java.util.ArrayList;
 public class Branch {
     String name;
     ArrayList<Sale> sale;
-    String saleData;
+    String branchSalesData;
     Integer year;
 
 
@@ -20,36 +20,27 @@ public class Branch {
     }
 
     public String getSalesData(){
-        saleData = "";
+        branchSalesData = "";
         for (int i=0;i<=sale.size(); i++){
-            saleData += sale.get(i).getHouseNo();
-            saleData += sale.get(i).getPostcode();
-            saleData += String.valueOf(sale.get(i).getValue());
-            saleData += sale.get(i).getMonthSold();
-            saleData += String.valueOf(sale.get(i).getYearSold());
+            branchSalesData += sale.get(i).getString();
         }
-        return saleData;
+        return branchSalesData;
     }
 
     public String getSalesWhereValueGreaterThan(String inputValue){
 
-        saleData = "";
-        Sale[] saleSelected = new Sale[sale.size()];
-        Integer x = 0;
+        branchSalesData = "";
+        ArrayList<Sale> saleSelected = new ArrayList<Sale>();
+
         for (int i=0;i<=sale.size(); i++) {
             if(sale.get(i).getValue() > Integer.valueOf(inputValue)) {
-                saleSelected[x] = sale.get(i);
-                x += 1;
+                saleSelected.add(sale.get(i));
             }
         }
-        for (int i=0;i<=saleSelected.length; i++){
-            saleData += saleSelected[i].getHouseNo();
-            saleData += saleSelected[i].getPostcode();
-            saleData += String.valueOf(saleSelected[i].getValue());
-            saleData += saleSelected[i].getMonthSold();
-            saleData += String.valueOf(saleSelected[i].getYearSold());
+        for (int i=0;i<=saleSelected.size(); i++){
+            branchSalesData+= saleSelected.get(i).getString();
         }
-        return saleData;
+        return branchSalesData;
     }
     public Float getAverageSaleValueForYear(Integer year){
         float saleValueAvg;
