@@ -10,6 +10,10 @@ public class Reporting {
         branches.add(newBranch);
     }
 
+    public ArrayList<Branch> getBranches(){
+        return this.branches;
+    }
+
     public String getBranchWithLargestAvgSaleValueForYear(Integer year){
         String branchName = "";
         float currentValue = 0;
@@ -27,10 +31,10 @@ public class Reporting {
     public float getLargestSale(){
         float largestSale = 0;
 
-        ArrayList<Sale> allSaleList = branches.get(0).getSale();
+        ArrayList<Sale> allSaleList = branches.get(0).getSales();
 
         for(Integer i = 1; i <= branches.size(); i++){
-            allSaleList.addAll(branches.get(i).getSale());
+            allSaleList.addAll(branches.get(i).getSales());
         }
 
         for(Integer i = 0; i <= allSaleList.size(); i++){
@@ -44,10 +48,10 @@ public class Reporting {
     public String getSalesWithGreaterValueThan(float value){
         String saleList = "";
 
-        ArrayList<Sale> allSaleList = branches.get(0).getSale();
+        ArrayList<Sale> allSaleList = branches.get(0).getSales();
 
         for(Integer i = 1; i <= branches.size(); i++){
-            allSaleList.addAll(branches.get(i).getSale());
+            allSaleList.addAll(branches.get(i).getSales());
         }
         for(Integer i = 0; i <= allSaleList.size(); i++){
             if(allSaleList.get(i).getValue() > value) {

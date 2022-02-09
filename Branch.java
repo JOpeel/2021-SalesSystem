@@ -1,31 +1,31 @@
 import java.util.ArrayList;
 public class Branch {
     String name;
-    ArrayList<Sale> sale;
+    ArrayList<Sale> sales;
     String branchSalesData;
 
 
     public Branch(String name) {
         this.name = name;
-        sale = new ArrayList<Sale>();
+        sales = new ArrayList<Sale>();
     }
 
     public void addSale(Sale newSale){
-        sale.add(newSale);
+        sales.add(newSale);
     }
 
     public String getName(){
         return name;
     }
 
-    public ArrayList<Sale> getSale(){
-        return this.sale;
+    public ArrayList<Sale> getSales(){
+        return this.sales;
     }
 
     public String getSalesData(){
         branchSalesData = "";
-        for (int i=0;i<=sale.size(); i++){
-            branchSalesData += sale.get(i).getString();
+        for (int i=0;i<=sales.size(); i++){
+            branchSalesData += sales.get(i).getString();
         }
         return branchSalesData;
     }
@@ -35,9 +35,9 @@ public class Branch {
         branchSalesData = "";
         ArrayList<Sale> saleSelected = new ArrayList<Sale>();
 
-        for (int i=0;i<=sale.size(); i++) {
-            if(sale.get(i).getValue() > Integer.valueOf(inputValue)) {
-                saleSelected.add(sale.get(i));
+        for (int i=0;i<=sales.size(); i++) {
+            if(sales.get(i).getValue() > Integer.valueOf(inputValue)) {
+                saleSelected.add(sales.get(i));
             }
         }
         for (int i=0;i<=saleSelected.size(); i++){
@@ -50,9 +50,9 @@ public class Branch {
         float saleValueTotal = 0;
         Integer x = 0;
 
-        for (int i=0;i<=sale.size(); i++) {
-            if(sale.get(i).getYearSold() == year){
-                saleValueTotal += sale.get(i).getValue();
+        for (int i=0;i<=sales.size(); i++) {
+            if(sales.get(i).getYearSold() == year){
+                saleValueTotal += sales.get(i).getValue();
                 x += 1;
             }
         }

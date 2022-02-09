@@ -1,5 +1,5 @@
 public class Sale {
-    String houseNo;
+    Integer houseNo;
     String postcode;
     Float value;
     String monthSold;
@@ -7,7 +7,7 @@ public class Sale {
     String saleData;
     String saleBranch;
 
-    public Sale(String houseNo, String postcode, Float value, String monthSold, Integer yearSold, String saleBranch) {
+    public Sale(Integer houseNo, String postcode, Float value, String monthSold, Integer yearSold, String saleBranch) {
         this.houseNo = houseNo;
         this.postcode = postcode;
         this.value = value;
@@ -16,7 +16,7 @@ public class Sale {
         this.saleBranch = saleBranch;
     }
 
-    public String getHouseNo(){
+    public Integer getHouseNo(){
         return this.houseNo;
     }
 
