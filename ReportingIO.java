@@ -11,14 +11,14 @@ public class ReportingIO {
         System.out.println("2) Create sale");
         System.out.println("3) Reporting options");
         System.out.println("4) End program");
+        String nextLine = newScanner.nextLine();
 
-
-        if(newScanner.nextLine().equals("1")){
+        if(nextLine.equals("1")){
             System.out.println("enter name of branch:");
             String branchName = newScanner.nextLine();
             createBranch(branchName, ReportingObj);
             main(null);
-        } else if(newScanner.nextLine().equals("2")) {
+        } else if(nextLine.equals("2")) {
             //enter sale data
             System.out.println("enter sale data:");
             System.out.println("House Number:");
@@ -37,25 +37,25 @@ public class ReportingIO {
             createSale(houseNo, postcode, value, monthSold, yearSold, saleBranch);
 
             main(null);
-        } else if(newScanner.nextLine().equals("3")) {
+        } else if(nextLine.equals("3")) {
             //view reporting options
             System.out.println("reporting options:");
             System.out.println("1) Return branch with highest average sale in given year:");
             System.out.println("2) Get largest sale for any branch:");
             System.out.println("3) Get a list of sales with a greater value than input:");
-
-            if(newScanner.nextLine().equals("1")){
+            String nextLine2 = newScanner.nextLine();
+            if(nextLine2.equals("1")){
                 System.out.println("please enter year:");
-                ReportingObj.getBranchWithLargestAvgSaleValueForYear(Integer.parseInt(newScanner.nextLine()));
-            } else if (newScanner.nextLine().equals("2")) {
-                ReportingObj.getLargestSale();
-            } else if(newScanner.nextLine().equals("3")){
+                System.out.println(ReportingObj.getBranchWithLargestAvgSaleValueForYear(Integer.parseInt(newScanner.nextLine())));
+            } else if (nextLine2.equals("2")) {
+                System.out.println(ReportingObj.getLargestSale());
+            } else if(nextLine2.equals("3")){
                 System.out.println("please enter value:");
-                ReportingObj.getSalesWithGreaterValueThan(Integer.parseInt(newScanner.nextLine()));
+                System.out.println(ReportingObj.getSalesWithGreaterValueThan(Integer.parseInt(newScanner.nextLine())));
             }
 
             main(null);
-        }else if (newScanner.nextLine().equals("4")) {
+        }else if (nextLine.equals("4")) {
             System.out.println("ending");
             System.exit(0);
         } else {

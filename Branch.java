@@ -24,7 +24,7 @@ public class Branch {
 
     public String getSalesData(){
         branchSalesData = "";
-        for (int i=0;i<=sales.size(); i++){
+        for (int i=0;i<=sales.size() - 1; i++){
             branchSalesData += sales.get(i).getString();
         }
         return branchSalesData;
@@ -35,12 +35,12 @@ public class Branch {
         branchSalesData = "";
         ArrayList<Sale> saleSelected = new ArrayList<Sale>();
 
-        for (int i=0;i<=sales.size(); i++) {
+        for (int i=0;i<=sales.size() - 1; i++) {
             if(sales.get(i).getValue() > Integer.valueOf(inputValue)) {
                 saleSelected.add(sales.get(i));
             }
         }
-        for (int i=0;i<=saleSelected.size(); i++){
+        for (int i=0;i<=saleSelected.size() - 1; i++){
             branchSalesData+= saleSelected.get(i).getString();
         }
         return branchSalesData;
@@ -50,7 +50,7 @@ public class Branch {
         float saleValueTotal = 0;
         Integer x = 0;
 
-        for (int i=0;i<=sales.size(); i++) {
+        for (int i=0;i<=sales.size() - 1; i++) {
             if(sales.get(i).getYearSold() == year){
                 saleValueTotal += sales.get(i).getValue();
                 x += 1;
