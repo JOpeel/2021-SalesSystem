@@ -1,18 +1,16 @@
-import java.sql.SQLOutput;
 import java.util.Scanner;
 import java.util.ArrayList;
 public class ReportingIO {
-    String branchName;
     static Reporting ReportingObj = new Reporting();
     public static void main(String[] args) {
 
         Scanner newScanner = new Scanner(System.in);
 
         System.out.println("Menu:");
-        System.out.println("1) enter Branch data");
-        System.out.println("2) enter Sale data:");
+        System.out.println("1) Create branch");
+        System.out.println("2) Create sale");
         System.out.println("3) Reporting options");
-
+        System.out.println("4) End program");
 
 
         if(newScanner.nextLine().equals("1")){
@@ -43,13 +41,23 @@ public class ReportingIO {
             //view reporting options
             System.out.println("reporting options:");
             System.out.println("1) Return branch with highest average sale in given year:");
-            System.out.println("2) Get largest sale of given branch:");
+            System.out.println("2) Get largest sale for any branch:");
             System.out.println("3) Get a list of sales with a greater value than input:");
 
             if(newScanner.nextLine().equals("1")){
-
+                System.out.println("please enter year:");
+                ReportingObj.getBranchWithLargestAvgSaleValueForYear(Integer.parseInt(newScanner.nextLine()));
+            } else if (newScanner.nextLine().equals("2")) {
+                ReportingObj.getLargestSale();
+            } else if(newScanner.nextLine().equals("3")){
+                System.out.println("please enter value:");
+                ReportingObj.getSalesWithGreaterValueThan(Integer.parseInt(newScanner.nextLine()));
             }
 
+            main(null);
+        }else if (newScanner.nextLine().equals("4")) {
+            System.out.println("ending");
+            System.exit(0);
         } else {
             System.out.println("input not valid");
             main(null);
@@ -68,7 +76,7 @@ public class ReportingIO {
         Integer x = 0;
         ArrayList<Branch> allBranches = ReportingObj.getBranches();
         for(Branch b : allBranches){
-            if(b.getName() == saleBranch){
+            if(b.getName().equals(saleBranch)){
                 Sale newSale = new Sale(houseNo, postcode, value, monthSold, yearSold, saleBranch);
                 b.addSale(newSale);
                 x = 1;

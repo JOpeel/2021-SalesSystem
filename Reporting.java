@@ -28,7 +28,8 @@ public class Reporting {
         return branchName;
     }
 
-    public float getLargestSale(){
+    public String getLargestSale(){
+        String largestSaleValue = "";
         float largestSale = 0;
 
         ArrayList<Sale> allSaleList = branches.get(0).getSales();
@@ -40,9 +41,10 @@ public class Reporting {
         for(Integer i = 0; i <= allSaleList.size(); i++){
             if(allSaleList.get(i).getValue() > largestSale){
                 largestSale = allSaleList.get(i).getValue();
+                largestSaleValue = allSaleList.get(i).getString();
             }
         }
-        return largestSale;
+        return largestSaleValue;
     }
 
     public String getSalesWithGreaterValueThan(float value){
