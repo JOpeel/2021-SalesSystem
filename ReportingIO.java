@@ -38,6 +38,23 @@ public class ReportingIO {
 
             main(null);
         } else if(nextLine.equals("3")) {
+            Integer x = 0;
+            if(ReportingObj.getBranches().isEmpty()){
+                System.out.println("please create a branch first");
+                main(null);
+
+            } else{
+
+                for(Branch b:ReportingObj.getBranches()){
+                    if (b.getSales().isEmpty() == false){
+                        x = 1;
+                    }
+                }
+            }
+            if(x == 1){
+                System.out.println("at least 1 branch must have a made a sale");
+                main(null);
+            }
             //view reporting options
             System.out.println("reporting options:");
             System.out.println("1) Return branch with highest average sale in given year:");
