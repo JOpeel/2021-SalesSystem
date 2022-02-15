@@ -51,7 +51,7 @@ public class ReportingIO {
                     }
                 }
             }
-            if(x == 1){
+            if(x == 0){
                 System.out.println("at least 1 branch must have a made a sale");
                 main(null);
             }
