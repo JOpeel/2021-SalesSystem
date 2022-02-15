@@ -42,11 +42,22 @@ public class Sale {
 
     public String getString() {
         saleData = "";
+        saleData += "House Number: ";
         saleData += this.houseNo;
+        saleData += "\n";
+        saleData += "Postcode: ";
         saleData += this.postcode;
+        saleData += "\n";
+        saleData += "Value: ";
         saleData += String.valueOf(this.value);
+        saleData += "\n";
+        saleData += "Month Sold: ";
         saleData += this.monthSold;
+        saleData += "\n";
+        saleData += "Year Sold: ";
         saleData += String.valueOf(this.yearSold);
+        saleData += "\n";
+        saleData += "Branch: ";
         saleData += this.saleBranch;
         return saleData;
     }

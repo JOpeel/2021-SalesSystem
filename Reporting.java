@@ -21,7 +21,7 @@ public class Reporting {
         for(Integer i = 0; i<= branches.size() - 1; i++){
             if(branches.get(i).getAverageSaleValueForYear(year) >= currentValue){
                 currentValue = branches.get(i).getAverageSaleValueForYear(year);
-                branchName = branches.get(i).getName();
+                branchName = branches.get(i).getName() + "\n" + String.valueOf(currentValue);
             }
         }
 
@@ -37,7 +37,6 @@ public class Reporting {
         for(Integer i = 0; i <= branches.size() - 1; i++){
             allSaleList.addAll(branches.get(i).getSales());
         }
-        System.out.println(allSaleList);
 
         for(Integer i = 0; i <= allSaleList.size() - 1; i++){
             if(allSaleList.get(i).getValue() > largestSale){
@@ -45,7 +44,6 @@ public class Reporting {
                 largestSaleValue = allSaleList.get(i).getString();
             }
         }
-        System.out.println(largestSaleValue);
         return largestSaleValue;
     }
 
@@ -56,11 +54,13 @@ public class Reporting {
 
         for(Integer i = 1; i <= branches.size() - 1; i++){
             allSaleList.addAll(branches.get(i).getSales());
+
         }
         for(Integer i = 0; i <= allSaleList.size() - 1; i++){
             if(allSaleList.get(i).getValue() > value) {
-                saleList += "/n";
+                saleList += "\n";
                 saleList += (allSaleList.get(i).getString());
+                saleList += "\n";
             }
         }
 

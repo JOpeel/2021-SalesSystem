@@ -46,7 +46,8 @@ public class ReportingIO {
             String nextLine2 = newScanner.nextLine();
             if(nextLine2.equals("1")){
                 System.out.println("please enter year:");
-                System.out.println(ReportingObj.getBranchWithLargestAvgSaleValueForYear(Integer.parseInt(newScanner.nextLine())));
+                String nextLine3 = newScanner.nextLine();
+                System.out.println(ReportingObj.getBranchWithLargestAvgSaleValueForYear(Integer.parseInt(nextLine3)));
             } else if (nextLine2.equals("2")) {
                 System.out.println(ReportingObj.getLargestSale());
             } else if(nextLine2.equals("3")){
