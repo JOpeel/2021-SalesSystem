@@ -2,10 +2,9 @@ import java.util.Scanner;
 import java.util.ArrayList;
 public class ReportingIO {
     static Reporting ReportingObj = new Reporting();
+    private static ArrayList<String> branchNameList = new ArrayList<String>();
     public static void main(String[] args) {
-
         Scanner newScanner = new Scanner(System.in);
-
         System.out.println("Menu:");
         System.out.println("1) Create branch");
         System.out.println("2) Create sale");
@@ -85,9 +84,14 @@ public class ReportingIO {
 
     public static void createBranch(String newBranchName, Reporting ReportingObj){
         //create branch
+        if (branchNameList.contains(newBranchName)){
+            System.out.println("branch already exists");
+            main(null);
+        }
         System.out.println("creating branch");
         Branch newBranch = new Branch(newBranchName);
         ReportingObj.addBranch(newBranch);
+        branchNameList.add(newBranchName);
     }
 
     public static void createSale(Integer houseNo, String postcode, Float value, String monthSold, Integer yearSold, String saleBranch){
@@ -96,6 +100,12 @@ public class ReportingIO {
         for(Branch b : allBranches){
             if(b.getName().equals(saleBranch)){
                 Sale newSale = new Sale(houseNo, postcode, value, monthSold, yearSold, saleBranch);
+                for(Sale s:b.getSales()){
+                    if(s.getString() == newSale.getString()){
+                        System.out.println("Sale already exists");
+                        main(null);
+                    }
+                }
                 b.addSale(newSale);
                 x = 1;
             }

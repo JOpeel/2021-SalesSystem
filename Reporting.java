@@ -1,6 +1,6 @@
 import java.util.ArrayList;
 public class Reporting {
-    ArrayList<Branch> branches;
+    private ArrayList<Branch> branches;
 
     public Reporting(){
         branches = new ArrayList<Branch>();
@@ -15,12 +15,15 @@ public class Reporting {
     }
 
     public String getBranchWithLargestAvgSaleValueForYear(Integer year){
+        System.out.println(year);
         String branchName = "";
         float currentValue = 0;
 
         for(Integer i = 0; i<= branches.size() - 1; i++){
+            System.out.println(i);
             if(branches.get(i).getAverageSaleValueForYear(year) >= currentValue){
                 currentValue = branches.get(i).getAverageSaleValueForYear(year);
+                System.out.println(currentValue);
                 branchName = branches.get(i).getName() + "\n" + String.valueOf(currentValue);
             }
         }

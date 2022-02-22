@@ -1,11 +1,11 @@
 public class Sale {
-    Integer houseNo;
-    String postcode;
-    Float value;
-    String monthSold;
-    Integer yearSold;
-    String saleData;
-    String saleBranch;
+    private Integer houseNo;
+    private String postcode;
+    private Float value;
+    private String monthSold;
+    private Integer yearSold;
+    private String saleData;
+    private String saleBranch;
 
     public Sale(Integer houseNo, String postcode, Float value, String monthSold, Integer yearSold, String saleBranch) {
         this.houseNo = houseNo;
