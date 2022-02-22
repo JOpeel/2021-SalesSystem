@@ -1,4 +1,6 @@
 import java.util.ArrayList;
+import java.util.Objects;
+
 public class Branch {
     private String name;
     private ArrayList<Sale> sales;
@@ -46,20 +48,18 @@ public class Branch {
         return branchSalesData;
     }
     public Float getAverageSaleValueForYear(Integer year){
-        System.out.println(this.getSales());
-        float saleValueAvg;
+        float saleValueAvg = 0;
         float saleValueTotal = 0;
         Integer x = 0;
 
         for (int i=0;i<=sales.size() - 1; i++) {
-            if(sales.get(i).getYearSold() == year){
+            if(Objects.equals(sales.get(i).getYearSold(), year)){
                 saleValueTotal += sales.get(i).getValue();
                 x += 1;
             }
         }
 
         saleValueAvg = saleValueTotal/x;
-        System.out.println(saleValueAvg);
         return saleValueAvg;
     }
 }
