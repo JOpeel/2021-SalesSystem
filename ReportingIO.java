@@ -11,6 +11,7 @@ public class ReportingIO {
         System.out.println("2) Create sale");
         System.out.println("3) Reporting options");
         System.out.println("4) End program");
+        System.out.println("5) Test case");
         String nextLine = newScanner.nextLine();
 
         if(nextLine.equals("1")){
@@ -76,11 +77,14 @@ public class ReportingIO {
         }else if (nextLine.equals("4")) {
             System.out.println("ending");
             System.exit(0);
+
+        }else if (nextLine.equals("5")){
+            System.out.println("beginning test case");
+            testCase();
         } else {
             System.out.println("input not valid");
             main(null);
         }
-
     }
 
     public static void createBranch(String newBranchName, Reporting ReportingObj){
@@ -93,6 +97,41 @@ public class ReportingIO {
         Branch newBranch = new Branch(newBranchName);
         ReportingObj.addBranch(newBranch);
         branchNameList.add(newBranchName);
+    }
+
+    public static void testCase(){
+
+        System.out.println("Creating 1st branch with following data:");
+        createBranch("testBranch1", ReportingObj);
+        ArrayList<Branch> branchList = new ArrayList<Branch>();
+        branchList = ReportingObj.getBranches();
+        System.out.println("name: " + branchList.get(0).getName() + "\n");
+
+        System.out.println("Creating 2nd branch with following data:");
+        createBranch("testBranch2", ReportingObj);
+        branchList = ReportingObj.getBranches();
+        System.out.println("name: " + branchList.get(1).getName() + "\n");
+
+        System.out.println("Creating 1st sale with following data:");
+        createSale(10,"NE24HE", 100000F,"July",2010, "testBranch1");
+        branchList = ReportingObj.getBranches();
+        System.out.println(branchList.get(0).getSales().get(0).getString() + "\n");
+
+        System.out.println("Creating 2nd sale with following data:");
+        createSale(11,"CA157HP", 500000F,"October",2010, "testBranch2");
+        branchList = ReportingObj.getBranches();
+        System.out.println(branchList.get(1).getSales().get(0).getString() + "\n");
+
+        System.out.println("Testing 1st reporting option: returning branch with highest average sale in year '2010' ");
+        System.out.println(ReportingObj.getBranchWithLargestAvgSaleValueForYear(2010) + "\n");
+
+        System.out.println("Testing 2nd reporting option: getting largest sale ever for any branch: ");
+        System.out.println(ReportingObj.getLargestSale() + "\n");
+
+        System.out.println("Testing 3rd reporting option: getting a list of sales with value greater than '500000': ");
+        System.out.println(ReportingObj.getLargestSale() + "\n");
+
+        main(null);
     }
 
     public static void createSale(Integer houseNo, String postcode, Float value, String monthSold, Integer yearSold, String saleBranch){
