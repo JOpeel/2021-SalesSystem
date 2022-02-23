@@ -1,4 +1,10 @@
+/**
+ * This is the Sale class which stores data about the attributes of an individual sale made by a branch like House Number etc.
+ * <br>
+ * It also contains a constructor, getters and setters, and a method to return a string of the object.
+ */
 public class Sale {
+
     private Integer houseNo;
     private String postcode;
     private Float value;
@@ -7,6 +13,11 @@ public class Sale {
     private String saleData;
     private String saleBranch;
 
+
+    /**
+     *
+     * This is the constructor for the sale class.
+     */
     public Sale(Integer houseNo, String postcode, Float value, String monthSold, Integer yearSold, String saleBranch) {
         this.houseNo = houseNo;
         this.postcode = postcode;
@@ -18,6 +29,7 @@ public class Sale {
 
     public Integer getHouseNo(){
         return this.houseNo;
+
     }
 
     public String getPostcode(){
@@ -40,6 +52,11 @@ public class Sale {
         return this.saleBranch;
     }
 
+
+    /**
+     *
+     * This method returns a string which concatenates every attribute of the Sale object.
+     */
     public String getString() {
         saleData = "";
         saleData += "House Number: ";

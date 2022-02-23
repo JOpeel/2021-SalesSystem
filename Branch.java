@@ -1,6 +1,11 @@
 import java.util.ArrayList;
 import java.util.Objects;
 
+/**
+* This is the Branch class which primarily stores an ArrayList of Sales. This is so every Branch object can have multiple Sale objects associated with it.
+ * <br>
+ * Furthermore, this class has methods to get sales with a greater value than input, get the average sale value for a given year, and return the largest sale for the branch.
+ */
 public class Branch {
     private String name;
     private ArrayList<Sale> sales;
@@ -32,20 +37,16 @@ public class Branch {
         return branchSalesData;
     }
 
-    public String getSalesWhereValueGreaterThan(String inputValue){
+    public ArrayList<Sale> getSalesWhereValueGreaterThan(Float inputValue){
+        ArrayList<Sale> largeSales = new ArrayList<Sale>();
 
-        branchSalesData = "";
-        ArrayList<Sale> saleSelected = new ArrayList<Sale>();
-
-        for (int i=0;i<=sales.size() - 1; i++) {
-            if(sales.get(i).getValue() > Integer.valueOf(inputValue)) {
-                saleSelected.add(sales.get(i));
+        for(Sale s: sales){
+            if(s.getValue() > inputValue){
+                largeSales.add(s);
             }
         }
-        for (int i=0;i<=saleSelected.size() - 1; i++){
-            branchSalesData+= saleSelected.get(i).getString();
-        }
-        return branchSalesData;
+
+        return largeSales;
     }
     public Float getAverageSaleValueForYear(Integer year){
         float saleValueAvg = 0;
@@ -62,6 +63,19 @@ public class Branch {
         saleValueAvg = saleValueTotal/x;
         return saleValueAvg;
     }
-}
 
-//string.valueof()
+    public Sale getLargestSale(){
+        Float largestSaleValue = 0F;
+        Sale largestSale = null;
+
+        for(Sale s: sales){
+            if(s.getValue() > largestSaleValue){
+                largestSaleValue = s.getValue();
+                largestSale = s;
+            }
+
+        }
+
+        return largestSale;
+    }
+}

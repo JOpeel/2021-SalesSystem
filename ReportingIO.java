@@ -2,16 +2,19 @@ import java.util.Scanner;
 import java.util.ArrayList;
 import java.util.Objects;
 public class ReportingIO {
-    static Reporting ReportingObj = new Reporting();
+    private static Reporting ReportingObj = new Reporting();
     private static ArrayList<String> branchNameList = new ArrayList<String>();
+    private static Integer mainCount;
     public static void main(String[] args) {
+        mainCount += 1;
         Scanner newScanner = new Scanner(System.in);
         System.out.println("Menu:");
         System.out.println("1) Create branch");
         System.out.println("2) Create sale");
         System.out.println("3) Reporting options");
         System.out.println("4) End program");
-        System.out.println("5) Test case");
+        if(mainCount == 1){
+        System.out.println("5) Test case");}
         String nextLine = newScanner.nextLine();
 
         if(nextLine.equals("1")){
@@ -79,10 +82,15 @@ public class ReportingIO {
             System.exit(0);
 
         }else if (nextLine.equals("5")){
+            if(mainCount == 1){
             System.out.println("beginning test case");
-            testCase();
+            testCase();}
+            else{
+                System.out.println("input not valid");
+                main(null);
+            }
         } else {
-            System.out.println("input not valid");
+            System.out.println("Test case must be ran 1st");
             main(null);
         }
     }
@@ -131,7 +139,7 @@ public class ReportingIO {
         System.out.println("Testing 3rd reporting option: getting a list of sales with value greater than '500000': ");
         System.out.println(ReportingObj.getLargestSale() + "\n");
 
-        main(null);
+        System.exit(0);
     }
 
     public static void createSale(Integer houseNo, String postcode, Float value, String monthSold, Integer yearSold, String saleBranch){

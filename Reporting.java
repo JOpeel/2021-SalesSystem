@@ -29,41 +29,34 @@ public class Reporting {
     }
 
     public String getLargestSale(){
-        String largestSaleValue = "";
-        float largestSale = 0;
 
-        ArrayList<Sale> allSaleList = new ArrayList<Sale>();
+        String largestSaleData = "";
+        float largestSaleValue = 0;
 
-        for(Integer i = 0; i <= branches.size() - 1; i++){
-            allSaleList.addAll(branches.get(i).getSales());
-        }
-
-        for(Integer i = 0; i <= allSaleList.size() - 1; i++){
-            if(allSaleList.get(i).getValue() > largestSale){
-                largestSale = allSaleList.get(i).getValue();
-                largestSaleValue = allSaleList.get(i).getString();
+        for(Branch b: branches){
+            if(b.getLargestSale().getValue() > largestSaleValue){
+                largestSaleValue = b.getLargestSale().getValue();
+                largestSaleData = b.getLargestSale().getString();
             }
         }
-        return largestSaleValue;
+
+        return largestSaleData;
     }
 
     public String getSalesWithGreaterValueThan(float value){
-        String saleList = "";
 
-        ArrayList<Sale> allSaleList = branches.get(0).getSales();
+        String saleListData = "";
+        ArrayList<Sale> largeSalesList = new ArrayList<Sale>();
 
-        for(Integer i = 1; i <= branches.size() - 1; i++){
-            allSaleList.addAll(branches.get(i).getSales());
-
-        }
-        for(Integer i = 0; i <= allSaleList.size() - 1; i++){
-            if(allSaleList.get(i).getValue() > value) {
-                saleList += "\n";
-                saleList += (allSaleList.get(i).getString());
-                saleList += "\n";
-            }
+        for(Branch b: branches){
+            largeSalesList.addAll(b.getSalesWhereValueGreaterThan(value));
         }
 
-        return saleList;
+        for (Sale s: largeSalesList){
+            saleListData += s.getString();
+            saleListData += "\n";
+
+        }
+        return saleListData;
     }
 }
