@@ -27,94 +27,108 @@ public class ReportingIO {
      * @param args
      */
     public static void main(String[] args) {
-        mainCount += 1;
-        Scanner newScanner = new Scanner(System.in);
-        System.out.println("Menu:");
-        System.out.println("1) Create branch");
-        System.out.println("2) Create sale");
-        System.out.println("3) Reporting options");
-        System.out.println("4) End program");
-        if(mainCount == 1){
-        System.out.println("5) Test case");}
-        String nextLine = newScanner.nextLine();
+        try{
+            mainCount += 1;
+            Scanner newScanner = new Scanner(System.in);
+            System.out.println("Menu:");
+            System.out.println("1) Create branch");
+            System.out.println("2) Create sale");
+            System.out.println("3) Reporting options");
+            System.out.println("4) End program");
+            if(mainCount == 1){
+                System.out.println("5) Test case");}
+            String nextLine = newScanner.nextLine();
 
-        if(nextLine.equals("1")){
-            System.out.println("enter name of branch:");
-            String branchName = newScanner.nextLine();
-            createBranch(branchName, ReportingObj);
-            main(null);
-        } else if(nextLine.equals("2")) {
-            //enter sale data
-            System.out.println("enter sale data:");
-            System.out.println("House Number:");
-            Integer houseNo = Integer.parseInt(newScanner.nextLine());
-            System.out.println("Postcode:");
-            String postcode = newScanner.nextLine();
-            System.out.println("Value of sale:");
-            Float value = Float.parseFloat(newScanner.nextLine());
-            System.out.println("Month of sale:");
-            String monthSold  = newScanner.nextLine();
-            System.out.println("Year of sale:");
-            Integer yearSold = Integer.parseInt(newScanner.nextLine());
-            System.out.println("Which branch made the sale:");
-            String saleBranch = newScanner.nextLine();
-
-            createSale(houseNo, postcode, value, monthSold, yearSold, saleBranch);
-
-            main(null);
-        } else if(nextLine.equals("3")) {
-            Integer x = 0;
-            if(ReportingObj.getBranches().isEmpty()){
-                System.out.println("please create a branch first");
+            if(nextLine.equals("1")){
+                System.out.println("enter name of branch:");
+                String branchName = newScanner.nextLine();
+                createBranch(branchName, ReportingObj);
                 main(null);
+            } else if(nextLine.equals("2")) {
+                //enter sale data
+                System.out.println("enter sale data:");
+                System.out.println("House Number:");
+                Integer houseNo = Integer.parseInt(newScanner.nextLine());
+                System.out.println("Postcode:");
+                String postcode = newScanner.nextLine();
+                System.out.println("Value of sale:");
+                Float value = Float.parseFloat(newScanner.nextLine());
+                System.out.println("Month of sale:");
+                String monthSold  = newScanner.nextLine();
+                System.out.println("Year of sale:");
+                Integer yearSold = Integer.parseInt(newScanner.nextLine());
+                System.out.println("Which branch made the sale:");
+                String saleBranch = newScanner.nextLine();
 
-            } else{
+                createSale(houseNo, postcode, value, monthSold, yearSold, saleBranch);
 
-                for(Branch b:ReportingObj.getBranches()){
-                    if (b.getSales().isEmpty() == false){
-                        x = 1;
+                main(null);
+            } else if(nextLine.equals("3")) {
+                Integer x = 0;
+                if(ReportingObj.getBranches().isEmpty()){
+                    System.out.println("please create a branch first");
+                    main(null);
+                for (Branch b: ReportingObj.getBranches()){
+                    if (b.getSales().size() == 0){
+                        System.out.println("please make sure branch is not empty before accessing reporting options");
+                        main(null);
                     }
                 }
-            }
-            if(x == 0){
-                System.out.println("at least 1 branch must have a made a sale");
+                } else{
+
+                    for(Branch b:ReportingObj.getBranches()){
+                        if (b.getSales().isEmpty() == false){
+                            x = 1;
+                        }
+                    }
+                }
+                if(x == 0){
+                    System.out.println("at least 1 branch must have a made a sale");
+                    main(null);
+                }
+                //view reporting options
+                System.out.println("reporting options:");
+                System.out.println("1) Return branch with highest average sale in given year:");
+                System.out.println("2) Get largest sale for any branch:");
+                System.out.println("3) Get a list of sales with a greater value than input:");
+                String nextLine2 = newScanner.nextLine();
+                if(nextLine2.equals("1")){
+                    System.out.println("please enter year:");
+                    String nextLine3 = newScanner.nextLine();
+                    System.out.println(ReportingObj.getBranchWithLargestAvgSaleValueForYear(Integer.parseInt(nextLine3)));
+                } else if (nextLine2.equals("2")) {
+                    System.out.println(ReportingObj.getLargestSale());
+                } else if(nextLine2.equals("3")){
+                    System.out.println("please enter value:");
+                    System.out.println(ReportingObj.getSalesWithGreaterValueThan(Integer.parseInt(newScanner.nextLine())));
+                }
+
+                main(null);
+            }else if (nextLine.equals("4")) {
+                System.out.println("ending");
+                System.exit(0);
+
+            }else if (nextLine.equals("5")){
+
+                if(mainCount == 1){
+                    System.out.println("beginning test case");
+                    testCase();
+                } else {
+                System.out.println("Test case must be ran 1st");
+                main(null);
+                }
+            } else {
+                System.out.println("please input a number between 1 and 5");
                 main(null);
             }
-            //view reporting options
-            System.out.println("reporting options:");
-            System.out.println("1) Return branch with highest average sale in given year:");
-            System.out.println("2) Get largest sale for any branch:");
-            System.out.println("3) Get a list of sales with a greater value than input:");
-            String nextLine2 = newScanner.nextLine();
-            if(nextLine2.equals("1")){
-                System.out.println("please enter year:");
-                String nextLine3 = newScanner.nextLine();
-                System.out.println(ReportingObj.getBranchWithLargestAvgSaleValueForYear(Integer.parseInt(nextLine3)));
-            } else if (nextLine2.equals("2")) {
-                System.out.println(ReportingObj.getLargestSale());
-            } else if(nextLine2.equals("3")){
-                System.out.println("please enter value:");
-                System.out.println(ReportingObj.getSalesWithGreaterValueThan(Integer.parseInt(newScanner.nextLine())));
-            }
 
-            main(null);
-        }else if (nextLine.equals("4")) {
-            System.out.println("ending");
-            System.exit(0);
 
-        }else if (nextLine.equals("5")){
-            if(mainCount == 1){
-            System.out.println("beginning test case");
-            testCase();}
-            else{
-                System.out.println("input not valid");
-                main(null);
-            }
-        } else {
-            System.out.println("Test case must be ran 1st");
+        } catch(Exception e) {
+            System.out.println("incorrect input");
             main(null);
         }
     }
+
 
     /**
      * This method instantiates a branch and adds it to branches (list in reporting), once it has checked the branch doesn't already exist
@@ -160,6 +174,11 @@ public class ReportingIO {
 
         System.out.println("Creating 2nd sale with following data:");
         createSale(11,"CA157HP", 500000F,"October",2010, "testBranch2");
+        branchList = ReportingObj.getBranches();
+        System.out.println(branchList.get(1).getSales().get(0).getString() + "\n");
+
+        System.out.println("Creating 3rd sale with following data:");
+        createSale(12,"CA104DE", 200000F,"March",2010, "testBranch1");
         branchList = ReportingObj.getBranches();
         System.out.println(branchList.get(1).getSales().get(0).getString() + "\n");
 
