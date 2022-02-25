@@ -1,10 +1,31 @@
 import java.util.Scanner;
 import java.util.ArrayList;
 import java.util.Objects;
+
+/**
+ * This is the ReportingIO class which handles user input and instantiates the reporting object.
+ * <br>
+ * Because it instantiates the reporting object, it also creates an empty list of branches with this.
+ * <br>
+ * Furthermore, this class handles adding new Branches and Sales, and validating input.
+ * <br>
+ * This class is static, so it is not instantiated, and has a main method from which the program is run.
+ */
+
 public class ReportingIO {
     private static Reporting ReportingObj = new Reporting();
     private static ArrayList<String> branchNameList = new ArrayList<String>();
-    private static Integer mainCount;
+    private static Integer mainCount = 0;
+
+
+    /**
+     * The main method is the method the program is ran from.
+     * <br>
+     * It provides the user with options for them to input; such as adding branch, adding sale, and viewing reporting stats.
+     * <br>
+     * After running these methods based on user choice, main calls itself unless the user decides to quit the program.
+     * @param args
+     */
     public static void main(String[] args) {
         mainCount += 1;
         Scanner newScanner = new Scanner(System.in);
@@ -95,6 +116,13 @@ public class ReportingIO {
         }
     }
 
+    /**
+     * This method instantiates a branch and adds it to branches (list in reporting), once it has checked the branch doesn't already exist
+     * @param newBranchName The input name of the new Branch being created
+     * @param ReportingObj The Instantiated reporting object in which branches are stored as a list
+     *
+     */
+
     public static void createBranch(String newBranchName, Reporting ReportingObj){
         //create branch
         if (branchNameList.contains(newBranchName)){
@@ -107,6 +135,11 @@ public class ReportingIO {
         branchNameList.add(newBranchName);
     }
 
+    /**
+     * This is the test case that can be selected on 1st run of main.
+     * <br>
+     * it tests adding sales, adding branches, and each reporting method.
+     */
     public static void testCase(){
 
         System.out.println("Creating 1st branch with following data:");
@@ -142,6 +175,12 @@ public class ReportingIO {
         System.exit(0);
     }
 
+
+    /**
+     * Takes in user input arguments to instantiate a sale object, once checking that sale doesn't exist already, and that the associated branch exists.
+     * <br>
+     * Then, adds that sale to the list of sales in the given branch.
+     */
     public static void createSale(Integer houseNo, String postcode, Float value, String monthSold, Integer yearSold, String saleBranch){
         Integer x = 0;
         Boolean branchExists = false;

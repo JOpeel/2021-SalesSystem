@@ -1,5 +1,12 @@
 import java.util.ArrayList;
+
+/**
+ * This is the Reporting class which contains a list of all branches, and methods to report on data about branches.
+ * <br>
+ * This includes methods to return sales with a greater value than input, largest sale overall, and branch with highest average sale for year.
+ */
 public class Reporting {
+
     private ArrayList<Branch> branches;
 
     public Reporting(){
@@ -13,6 +20,13 @@ public class Reporting {
     public ArrayList<Branch> getBranches(){
         return this.branches;
     }
+
+    /**
+     *
+     * @param year the year in which to compare sales branches made
+     * @return returns name of Branch with largest avg sale value
+     * This uses the avg sale value method of branch.java to compare averages
+     */
 
     public String getBranchWithLargestAvgSaleValueForYear(Integer year){
         String branchName = "";
@@ -28,6 +42,10 @@ public class Reporting {
         return branchName;
     }
 
+    /**
+     * uses "largest sale" method of Branch to compare largest sale from each branch to get largest sale overall
+     * @return Attributes of largest Sale as string.
+     */
     public String getLargestSale(){
 
         String largestSaleData = "";
@@ -43,6 +61,12 @@ public class Reporting {
         return largestSaleData;
     }
 
+
+    /**
+     *
+     * @param value value which sales returned must be greater than
+     * @return returns attributes of these selected sales as a string
+     */
     public String getSalesWithGreaterValueThan(float value){
 
         String saleListData = "";

@@ -11,7 +11,10 @@ public class Branch {
     private ArrayList<Sale> sales;
     private String branchSalesData;
 
-
+    /**
+     * This is the constructor for the branch class, creates list of sales and gives branch a name.
+     * @param name the name of the branch
+     */
     public Branch(String name) {
         this.name = name;
         sales = new ArrayList<Sale>();
@@ -29,6 +32,10 @@ public class Branch {
         return this.sales;
     }
 
+    /**
+     * @Return This returns all attributes of all sales for a given branch as a string
+     */
+
     public String getSalesData(){
         branchSalesData = "";
         for (int i=0;i<=sales.size() - 1; i++){
@@ -37,6 +44,11 @@ public class Branch {
         return branchSalesData;
     }
 
+    /**
+     *
+     * @param inputValue the value that Sales should be greater than
+     * @return The list of sales which meet this input value requirement.
+     */
     public ArrayList<Sale> getSalesWhereValueGreaterThan(Float inputValue){
         ArrayList<Sale> largeSales = new ArrayList<Sale>();
 
@@ -48,6 +60,12 @@ public class Branch {
 
         return largeSales;
     }
+
+    /**
+     *
+     * @param year takes in the year that the sales were made
+     * @return returns the average values of sales in this year
+     */
     public Float getAverageSaleValueForYear(Integer year){
         float saleValueAvg = 0;
         float saleValueTotal = 0;
@@ -64,6 +82,10 @@ public class Branch {
         return saleValueAvg;
     }
 
+    /**
+     *
+     * @return returns largest sale that a branch has made
+     */
     public Sale getLargestSale(){
         Float largestSaleValue = 0F;
         Sale largestSale = null;
